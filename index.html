@@ -1,0 +1,666 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tech Sustentável na Palma da Mão</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h1>Tech Sustentável</h1>
+            <p>Na Palma da Mão</p>
+        </div>
+
+        <nav class="menu">
+
+            <button class="botao-menu ativo" data-tela="inicio">
+                <span>⌂</span> Início
+            </button>
+
+            <button class="botao-menu" data-tela="mural">
+                <span>♻</span> Mural de Ideias
+            </button>
+
+            <button class="botao-menu" data-tela="aulas">
+                <span>▶</span> Vídeo Aulas
+            </button>
+
+            <button class="botao-menu" data-tela="sobre">
+                <span>ℹ</span> Sobre Nós
+            </button>
+
+            <button class="botao-menu" data-tela="ods">
+                <span>🌱</span> ODS
+            </button>
+
+        </nav>
+
+        <div class="sidebar-rodape">
+            <p>Tecnologia e sustentabilidade</p>
+        </div>
+
+    </aside>
+
+    <div class="area-principal">
+
+        <main>
+
+            <section id="inicio" class="tela ativa">
+
+    <div class="inicio-conteudo">
+
+        <img 
+            src="logo-tech.png" 
+            alt="Tech Sustentável na Palma da Mão"
+            class="logo-destaque"
+        >
+
+        <h2>Bem-vindo ao nosso projeto!</h2>
+
+        <p>
+            Tecnologia, sustentabilidade e inclusão digital
+            ao alcance de todos.
+        </p>
+<div class="botoes-inicio">
+
+    <button class="botao-destaque" data-tela="mural">
+        ♻ Conhecer o Mural
+    </button>
+
+    <button class="botao-destaque secundario" data-tela="aulas">
+        ▶ Explorar Vídeo Aulas
+    </button>
+
+</div>
+    </div>
+
+</section>
+
+            
+<section id="mural" class="tela">
+
+    <div class="titulo-mural">
+        <h2>♻️ Mural de Ideias</h2>
+
+        <p>
+            Compartilhe suas criações, inspire pessoas
+            e descubra novas formas de reaproveitar materiais!
+        </p>
+    </div>
+
+    <section class="conta-mural" aria-labelledby="titulo-conta-mural">
+        <h3 id="titulo-conta-mural">Entre ou crie sua conta</h3>
+        <p>Entre para publicar, curtir e comentar no mural compartilhado.</p>
+
+        <form id="formulario-autenticacao">
+            <label for="email-conta">E-mail</label>
+            <input id="email-conta" type="email" autocomplete="email" required>
+
+            <label for="senha-conta">Senha</label>
+            <input id="senha-conta" type="password" autocomplete="current-password" minlength="8" required>
+
+            <div class="botoes-conta">
+                <button type="submit" id="entrar-conta">Entrar</button>
+                <button type="button" id="criar-conta">Criar conta</button>
+            </div>
+        </form>
+
+        <button type="button" id="esqueci-senha" class="link-conta">Esqueci minha senha</button>
+
+        <form id="formulario-recuperar-senha" hidden>
+            <label for="email-recuperacao">E-mail da conta</label>
+            <input id="email-recuperacao" type="email" autocomplete="email" required>
+            <div class="botoes-conta">
+                <button type="submit">Enviar link de recuperação</button>
+                <button type="button" id="voltar-login">Voltar</button>
+            </div>
+        </form>
+
+        <form id="formulario-nova-senha" hidden>
+            <label for="nova-senha">Nova senha</label>
+            <input id="nova-senha" type="password" autocomplete="new-password" minlength="8" required>
+            <label for="confirmar-nova-senha">Confirme a nova senha</label>
+            <input id="confirmar-nova-senha" type="password" autocomplete="new-password" minlength="8" required>
+            <div class="botoes-conta">
+                <button type="submit">Salvar nova senha</button>
+            </div>
+        </form>
+
+        <div id="conta-conectada" hidden>
+            <p>Conectada como <strong id="email-conectado"></strong></p>
+            <button type="button" id="sair-conta">Sair da conta</button>
+        </div>
+
+        <p id="mensagem-autenticacao" class="mensagem-autenticacao" role="status" aria-live="polite"></p>
+    </section>
+
+    <p id="aviso-login-publicar" class="aviso-login-publicar">
+        Entre na sua conta para publicar uma ideia.
+    </p>
+
+    <form class="formulario-mural" id="formulario-mural" hidden>
+
+        <h3>Compartilhe sua ideia</h3>
+
+        <label for="autor-ideia">Seu nome</label>
+        <input
+            type="text"
+            id="autor-ideia"
+            placeholder="Como você quer aparecer no mural?"
+            autocomplete="name"
+            maxlength="60"
+            required
+        >
+
+        <label for="nome-ideia">Título da sua ideia</label>
+        <input
+            type="text"
+            id="nome-ideia"
+            placeholder="Ex: Vasos feitos com garrafas PET"
+            required
+        >
+
+        <label for="categoria-ideia">Categoria</label>
+        <select id="categoria-ideia" required>
+            <option value="">Selecione uma categoria</option>
+            <option value="Reciclagem">Reciclagem</option>
+            <option value="Artesanato">Artesanato</option>
+            <option value="Decoração">Decoração</option>
+            <option value="Reaproveitamento">Reaproveitamento</option>
+            <option value="Outros">Outros</option>
+        </select>
+
+        <label for="descricao-ideia">Conte como você fez</label>
+        <textarea
+            id="descricao-ideia"
+            placeholder="Compartilhe sua ideia com a comunidade..."
+            rows="5"
+            required
+        ></textarea>
+
+        <label for="foto-ideia">Escolha até 5 fotos (opcional)</label>
+        <input type="file" id="foto-ideia" accept="image/*" multiple>
+
+        <div id="preview-foto" class="preview-foto" hidden>
+            <p>Pré-visualização das fotos:</p>
+            <div id="imagens-preview" class="imagens-preview"></div>
+        </div>
+
+        <button type="submit" id="publicar-ideia">
+            ♻️ Publicar minha ideia
+        </button>
+
+        <p id="mensagem-mural" class="mensagem-mural" role="status" aria-live="polite"></p>
+
+    </form>
+
+    <div id="lista-ideias">
+
+        <h3>Ideias da comunidade</h3>
+
+        <p id="aviso-lista-ideias">
+            Carregando as ideias do mural...
+        </p>
+
+        <p id="mensagem-feed" class="mensagem-mural" role="status" aria-live="polite"></p>
+
+        <div id="ideias-publicadas" class="ideias-publicadas" aria-live="polite"></div>
+
+    </div>
+
+</section>
+
+
+            <section id="aulas" class="tela">
+                <!-- ÁREA ONDE OS VÍDEOS SERÃO EXIBIDOS -->
+
+<div id="player-aula" style="display: none;">
+
+    <button id="voltar-aulas">
+        ← Voltar para as aulas
+    </button>
+
+    <h2 id="titulo-video">Nome da aula</h2>
+
+    <div class="video-container">
+        <video id="video-aula" controls>
+            Seu navegador não suporta vídeos.
+        </video>
+    </div>
+
+    <p id="descricao-video">
+        Descrição da aula.
+    </p>
+
+</div>
+
+    <div class="titulo-aulas">
+        <h2>▶️ Vídeo Aulas Gratuitas</h2>
+
+        <p>
+            Aprenda, descubra e coloque em prática!
+            Conhecimento gratuito para transformar ideias em oportunidades.
+        </p>
+    </div>
+
+    <div class="grade-aulas">
+
+        <div class="card-aula">
+            <div class="imagem-aula">▶️</div>
+            <h3>Aula 01</h3>
+            <p>Introdução à sustentabilidade</p>
+            <button class="assistir-aula" data-aula="1">
+    Assistir aula
+</button>
+        </div>
+
+        <div class="card-aula">
+            <div class="imagem-aula">▶️</div>
+            <h3>Aula 02</h3>
+            <p>Reaproveitamento de materiais</p>
+            <button class="assistir-aula" data-aula="2">
+    Assistir aula
+</button>
+        </div>
+
+        <div class="card-aula">
+            <div class="imagem-aula">▶️</div>
+            <h3>Aula 03</h3>
+            <p>Criando novas ideias</p>
+            <button class="assistir-aula" data-aula="3">
+    Assistir aula
+</button>
+        </div>
+
+        <div class="card-aula">
+            <div class="imagem-aula">▶️</div>
+            <h3>Aula 04</h3>
+            <p>Utilizando ferramentas digitais</p>
+            <button class="assistir-aula" data-aula="4">
+    Assistir aula
+</button>
+        </div>
+
+        <div class="card-aula">
+            <div class="imagem-aula">▶️</div>
+            <h3>Aula 05</h3>
+            <p>Divulgação do seu trabalho</p>
+            <button class="assistir-aula" data-aula="5">
+    Assistir aula
+</button>
+        </div>
+
+        <div class="card-aula">
+            <div class="imagem-aula">▶️</div>
+            <h3>Aula 06</h3>
+            <p>Transformando conhecimento em oportunidades</p>
+            <button class="assistir-aula" data-aula="6">
+    Assistir aula
+</button>
+        </div>
+
+    </div>
+
+</section>
+
+            <section id="sobre" class="tela">
+
+    <div class="sobre-conteudo">
+
+        <h2>Sobre Nós</h2>
+
+        <p>Olá! Seja bem-vindo(a) ao <strong>Tech Sustentável na Palma da Mão</strong>!</p>
+
+        <p>
+            Meu nome é <strong>Grazielle Gomes Benigno Silva</strong>,
+            sou estudante de Ciências da Computação no
+            <strong>Centro Universitário UFBRA</strong>, e este é um
+            projeto de extensão desenvolvido com o propósito de
+            aproximar a tecnologia da realidade das pessoas da nossa comunidade.
+        </p>
+
+        <p>
+            A ideia nasceu da vontade de unir tecnologia simples ao dia a dia
+            das pessoas. Muitos de nós utilizamos o celular diariamente,
+            mas nem sempre sabemos como aproveitar seus recursos para
+            organizar o trabalho, controlar gastos e divulgar aquilo que fazemos.
+            Foi pensando nessa realidade que surgiu a proposta de criar este espaço.
+        </p>
+
+        <p>
+            Aqui, você encontrará videoaulas gratuitas, simples e práticas,
+            com orientações sobre ferramentas digitais, como utilizar o WhatsApp
+            de forma organizada, controlar gastos pelo celular, criar artes no Canva
+            e aproveitar outros recursos que podem facilitar o dia a dia.
+        </p>
+
+        <p>
+            Além disso, o projeto conta com um
+            <strong>Mural de Ideias de Reutilização</strong>, um espaço para
+            compartilhar dicas, experiências, fotos e ideias de reaproveitamento
+            de materiais, incentivando a criatividade, a troca de conhecimentos
+            e o cuidado com o meio ambiente.
+        </p>
+
+        <p>
+            Nossa iniciativa está alinhada aos
+            <strong>Objetivos de Desenvolvimento Sustentável (ODS)</strong>,
+            especialmente ao <strong>ODS 8 – Trabalho Decente e Crescimento Econômico</strong>
+            e ao <strong>ODS 12 – Consumo e Produção Responsáveis</strong>.
+        </p>
+
+        <p>
+            Nosso objetivo é contribuir para que as pessoas possam organizar
+            melhor suas atividades, controlar seus gastos, divulgar seus trabalhos
+            e utilizar a tecnologia de maneira prática, acessível e consciente.
+        </p>
+
+        <div class="assinatura-sobre">
+            <strong>Grazielle Gomes Benigno Silva</strong>
+            <span>Estudante de Ciências da Computação</span>
+            <span>Centro Universitário UFBRA</span>
+        </div>
+
+    </div>
+
+</section>
+                
+<section id="ods" class="tela">
+
+    <div class="ods-conteudo">
+
+        <div class="ods-introducao">
+
+            <span class="ods-etiqueta">AGENDA 2030 • ONU</span>
+
+            <h2>Objetivos de Desenvolvimento Sustentável</h2>
+
+            <p class="ods-subtitulo">
+                Um compromisso com um futuro mais justo,
+                sustentável e inclusivo para todos.
+            </p>
+
+            <p>
+                Os Objetivos de Desenvolvimento Sustentável (ODS)
+                fazem parte da Agenda 2030, estabelecida pela
+                Organização das Nações Unidas (ONU). São 17 objetivos
+                globais que buscam enfrentar desafios sociais,
+                econômicos e ambientais, promovendo melhores condições
+                de vida para as pessoas e para o planeta.
+            </p>
+
+            <p>
+                Esses objetivos representam um compromisso coletivo
+                com a construção de um mundo mais equilibrado,
+                com oportunidades, responsabilidade ambiental,
+                desenvolvimento e qualidade de vida.
+            </p>
+
+            <p>
+                O projeto <strong>Tech Sustentável na Palma da Mão</strong>
+                foi desenvolvido considerando esse compromisso,
+                aproximando a tecnologia da comunidade e incentivando
+                o conhecimento, a inclusão digital e práticas mais
+                sustentáveis no cotidiano.
+            </p>
+
+        </div>
+
+<div class="ods-card ods-8">
+
+    <div class="ods-cabecalho">
+        <span class="ods-numero">ODS 08</span>
+        <span class="ods-etiqueta">TRABALHO E OPORTUNIDADES</span>
+    </div>
+
+    <h3>Trabalho Decente e Crescimento Econômico</h3>
+
+    <p>
+        O ODS 8 busca promover o crescimento econômico
+        sustentável e inclusivo, incentivando oportunidades
+        de trabalho digno, geração de renda, empreendedorismo
+        e desenvolvimento profissional.
+    </p>
+
+    <h4>Como esse objetivo se relaciona com nosso projeto?</h4>
+
+    <p>
+        Muitas pessoas desenvolvem atividades por conta própria
+        e pequenos negócios, mas encontram dificuldades para
+        organizar o trabalho, divulgar seus produtos e utilizar
+        ferramentas que poderiam facilitar sua rotina.
+    </p>
+
+    <p>
+        Pensando nessa realidade, o Tech Sustentável na Palma
+        da Mão propõe aproximar essas pessoas de recursos digitais
+        gratuitos e acessíveis, oferecendo conhecimentos que
+        possam contribuir para a organização e divulgação de
+        suas atividades.
+    </p>
+
+    <h4>Metas da ONU relacionadas</h4>
+
+    <ul>
+        <li>
+            <strong>Meta 8.2:</strong> estimular a produtividade
+            por meio da modernização tecnológica e da inovação.
+        </li>
+        <li>
+            <strong>Meta 8.3:</strong> incentivar atividades
+            produtivas, empreendedorismo, criatividade e inovação.
+        </li>
+    </ul>
+
+    <div class="ods-contribuicao">
+        <strong>Nosso compromisso:</strong>
+        <p>
+            Compartilhar conhecimentos digitais que possam
+            apoiar o desenvolvimento das atividades produtivas,
+            ampliar o acesso à tecnologia e contribuir para
+            novas oportunidades.
+        </p>
+    </div>
+
+</div>
+
+
+<!-- ODS 12 -->
+<div class="ods-card ods-12">
+
+    <div class="ods-cabecalho">
+        <span class="ods-numero">ODS 12</span>
+        <span class="ods-etiqueta">SUSTENTABILIDADE E CONSUMO CONSCIENTE</span>
+    </div>
+
+    <h3>Consumo e Produção Responsáveis</h3>
+
+    <p>
+        O ODS 12 busca assegurar padrões de produção e consumo
+        sustentáveis, incentivando o uso consciente dos recursos
+        naturais, a redução do desperdício e a adoção de práticas
+        que contribuam para a preservação do meio ambiente.
+    </p>
+
+    <h4>Como esse objetivo se relaciona com nosso projeto?</h4>
+
+    <p>
+        Muitas vezes, materiais que poderiam ser reaproveitados
+        acabam sendo descartados por falta de conhecimento sobre
+        outras possibilidades de utilização.
+    </p>
+
+    <p>
+        Pensando nisso, o Tech Sustentável na Palma da Mão propõe
+        a criação de um Mural de Ideias de Reutilização, permitindo
+        que as pessoas compartilhem experiências, fotografias,
+        dicas e sugestões sobre o reaproveitamento de materiais.
+    </p>
+
+    <p>
+        A iniciativa também busca incentivar a criatividade,
+        a troca de conhecimentos e a conscientização sobre
+        a importância de consumir e produzir de maneira responsável.
+    </p>
+
+    <h4>Metas da ONU relacionadas</h4>
+
+    <ul>
+        <li>
+            <strong>Meta 12.2:</strong> promover a gestão sustentável
+            e o uso eficiente dos recursos naturais.
+        </li>
+        <li>
+            <strong>Meta 12.5:</strong> reduzir a geração de resíduos
+            por meio da prevenção, redução, reciclagem e reutilização.
+        </li>
+        <li>
+            <strong>Meta 12.8:</strong> garantir que as pessoas tenham
+            informações e conscientização sobre o desenvolvimento
+            sustentável.
+        </li>
+    </ul>
+
+    <div class="ods-contribuicao">
+        <strong>Nosso compromisso:</strong>
+        <p>
+            Incentivar práticas sustentáveis por meio do
+            compartilhamento de conhecimentos, da reutilização
+            de materiais e da participação da comunidade,
+            valorizando pequenas atitudes que podem contribuir
+            para um futuro mais consciente.
+        </p>
+    </div>
+
+</div>
+
+
+<!-- CONEXÃO ENTRE OS ODS -->
+
+<div class="ods-conexao">
+
+    <span class="ods-etiqueta">NOSSA PROPOSTA</span>
+
+    <h3>Como os ODS se conectam ao nosso projeto?</h3>
+
+    <p>
+        O desenvolvimento econômico e a sustentabilidade
+        ambiental podem caminhar juntos. A tecnologia,
+        quando utilizada de maneira acessível e consciente,
+        pode contribuir para aproximar esses dois objetivos.
+    </p>
+
+    <p>
+        O Tech Sustentável na Palma da Mão busca unir
+        conhecimento digital, valorização do trabalho
+        e práticas sustentáveis, criando oportunidades
+        de aprendizado e troca de experiências na comunidade.
+    </p>
+
+    <div class="ods-exemplo">
+
+        <h4>Na prática, como isso acontece?</h4>
+
+        <p>
+            Imagine uma pessoa que produz peças artesanais
+            utilizando materiais reaproveitados, mas encontra
+            dificuldades para divulgar seus produtos e organizar
+            suas atividades.
+        </p>
+
+        <p>
+            Por meio das videoaulas, ela poderá aprender a utilizar
+            ferramentas digitais gratuitas para criar divulgações,
+            organizar informações e apresentar seu trabalho.
+        </p>
+
+        <p>
+            No Mural de Ideias, poderá compartilhar suas experiências
+            com o reaproveitamento de materiais e conhecer novas
+            possibilidades por meio da troca de conhecimentos.
+        </p>
+
+        <p>
+            Dessa forma, o projeto aproxima o desenvolvimento
+            das atividades produtivas, relacionado ao ODS 8,
+            das práticas de consumo e produção responsáveis,
+            relacionadas ao ODS 12.
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- ODS COMPLEMENTARES -->
+
+<div class="ods-complementares">
+
+    <h3>Outros ODS relacionados à nossa iniciativa</h3>
+
+    <p>
+        Além dos objetivos principais, nosso projeto também
+        apresenta conexões com outras áreas importantes da
+        Agenda 2030.
+    </p>
+
+    <div class="ods-grade">
+
+        <div class="ods-mini-card">
+            <span>ODS 04</span>
+            <h4>Educação de Qualidade</h4>
+            <p>
+                Incentivar o aprendizado por meio de videoaulas
+                gratuitas, acessíveis e voltadas às necessidades
+                da comunidade.
+            </p>
+        </div>
+
+        <div class="ods-mini-card">
+            <span>ODS 09</span>
+            <h4>Indústria, Inovação e Infraestrutura</h4>
+            <p>
+                Aproximar as pessoas das ferramentas digitais,
+                estimulando o conhecimento tecnológico e a inovação.
+            </p>
+        </div>
+
+        <div class="ods-mini-card">
+            <span>ODS 10</span>
+            <h4>Redução das Desigualdades</h4>
+            <p>
+                Contribuir para ampliar o acesso ao conhecimento
+                digital e às oportunidades de aprendizagem.
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+    </div>
+
+</section>
+
+        </main>
+
+        <footer>
+            <p>Tech Sustentável na Palma da Mão</p>
+        </footer>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
