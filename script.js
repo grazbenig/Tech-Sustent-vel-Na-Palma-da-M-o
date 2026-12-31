@@ -881,7 +881,8 @@ const videos = [
     },
     {
         titulo: "Aula 03 - Criando novas ideias",
-        descricao: "Aprenda a transformar materiais em novas possibilidades."
+        descricao: "Aprenda a transformar materiais em novas possibilidades.",
+        youtubeId: "XExzXKkXEpE"
     },
     {
         titulo: "Aula 04 - Utilizando ferramentas digitais",
