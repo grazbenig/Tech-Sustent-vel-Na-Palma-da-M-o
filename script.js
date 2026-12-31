@@ -908,7 +908,7 @@ botoesAulas.forEach(botao => {
         tituloVideo.textContent = aula.titulo;
         descricaoVideo.textContent = aula.descricao;
         if (aula.arquivo) {
-            videoAula.src = `https://www.youtube-nocookie.com/embed/${aula.youtubeId}?rel=0`;
+            videoAula.src = `https://www.youtube.com/embed/${aula.youtubeId}?rel=0`;
         } else {
             videoAula.removeAttribute("src");
         }
