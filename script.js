@@ -864,13 +864,15 @@ const playerAula = document.getElementById("player-aula");
 
 const tituloVideo = document.getElementById("titulo-video");
 const descricaoVideo = document.getElementById("descricao-video");
+const videoAula = document.getElementById("video-aula");
 
 const voltarAulas = document.getElementById("voltar-aulas");
 
 const videos = [
     {
-        titulo: "Aula 01 - Introdução à sustentabilidade",
-        descricao: "Conheça os conceitos básicos da sustentabilidade."
+        titulo: "Conhecendo o projeto e o site",
+        descricao: "Apresentação do Tech Sustentável na Palma da Mão, explicação do que você vai aprender e como navegar no site.",
+        arquivo: "Vídeo-aula 1.mp4"
     },
     {
         titulo: "Aula 02 - Reaproveitamento de materiais",
@@ -904,10 +906,17 @@ botoesAulas.forEach(botao => {
 
         tituloVideo.textContent = aula.titulo;
         descricaoVideo.textContent = aula.descricao;
+        if (aula.arquivo) {
+            videoAula.src = aula.arquivo;
+            videoAula.load();
+        } else {
+            videoAula.removeAttribute("src");
+            videoAula.load();
+        }
 
         tituloAulas.style.display = "none";
-gradeAulas.style.display = "none";
-playerAula.style.display = "block";
+        gradeAulas.style.display = "none";
+        playerAula.style.display = "block";
 
     });
 
@@ -916,6 +925,8 @@ playerAula.style.display = "block";
 
 voltarAulas.addEventListener("click", () => {
 
+    videoAula.pause();
+    videoAula.currentTime = 0;
     playerAula.style.display = "none";
     tituloAulas.style.display = "block";
     gradeAulas.style.display = "grid";
