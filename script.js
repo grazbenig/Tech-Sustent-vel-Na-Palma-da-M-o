@@ -865,6 +865,8 @@ const playerAula = document.getElementById("player-aula");
 const tituloVideo = document.getElementById("titulo-video");
 const descricaoVideo = document.getElementById("descricao-video");
 const videoAula = document.getElementById("video-aula");
+const videoFallback = document.getElementById("video-fallback");
+const linkVideoYoutube = document.getElementById("link-video-youtube");
 
 const voltarAulas = document.getElementById("voltar-aulas");
 
@@ -912,8 +914,11 @@ botoesAulas.forEach(botao => {
             const origem = encodeURIComponent(window.location.origin);
             videoAula.src =
                 `https://www.youtube.com/embed/${aula.youtubeId}?rel=0&origin=${origem}`;
+            linkVideoYoutube.href = `https://www.youtube.com/watch?v=${aula.youtubeId}`;
+            videoFallback.hidden = false;
         } else {
             videoAula.removeAttribute("src");
+            videoFallback.hidden = true;
         }
 
         tituloAulas.style.display = "none";
@@ -928,6 +933,7 @@ botoesAulas.forEach(botao => {
 voltarAulas.addEventListener("click", () => {
 
     videoAula.removeAttribute("src");
+    videoFallback.hidden = true;
     playerAula.style.display = "none";
     tituloAulas.style.display = "block";
     gradeAulas.style.display = "grid";

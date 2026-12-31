@@ -841,6 +841,16 @@ footer {
     border: 0;
 }
 
+.video-fallback {
+    margin-top: 12px;
+    text-align: right;
+    font-size: 14px;
+}
+
+.video-fallback a {
+    color: #70c5ff;
+}
+
 /* DESCRIÇÃO DO VÍDEO */
 
 #descricao-video {
