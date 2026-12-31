@@ -887,16 +887,19 @@ const videos = [
         youtubeId: "XExzXKkXEpE"
     },
     {
-        titulo: "Aula 04 - Utilizando ferramentas digitais",
-        descricao: "Conheça ferramentas digitais que podem ajudar no seu trabalho."
+        titulo: "Canva simples – fazendo artes",
+        descricao: "Aprenda a criar artes bonitas e rápidas no Canva, sem precisar saber design, para divulgar seu trabalho.",
+        youtubeId: "i9ilc1wM7DQ"
     },
     {
-        titulo: "Aula 05 - Divulgação do seu trabalho",
-        descricao: "Aprenda maneiras de divulgar seus produtos e serviços."
+        titulo: "Editando fotos no PicsArt",
+        descricao: "Aprenda a editar fotos de forma simples no PicsArt: cortar, ajustar brilho, fundo e deixar suas imagens mais profissionais.",
+        youtubeId: "8PAhqqnhOO0"
     },
     {
-        titulo: "Aula 06 - Transformando conhecimento em oportunidades",
-        descricao: "Coloque em prática tudo o que aprendeu."
+        titulo: "Encerramento + CapCut",
+        descricao: "Resumo de tudo o que aprendemos e uma introdução rápida ao CapCut para criar vídeos simples de divulgação.",
+        youtubeId: "A6klN7g3LrQ"
     }
 ];
 // ABRIR A AULA ESCOLHIDA
