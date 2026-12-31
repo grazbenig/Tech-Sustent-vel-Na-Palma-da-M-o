@@ -880,8 +880,8 @@ const videos = [
         youtubeId: "jt4thbJHs6I"
     },
     {
-        titulo: "Aula 03 - Criando novas ideias",
-        descricao: "Aprenda a transformar materiais em novas possibilidades.",
+        titulo: "Controle de gastos & Google Planilhas",
+        descricao: "Como criar uma planilha no celular para anotar entradas, saídas e controlar melhor o dinheiro e os materiais.",
         youtubeId: "XExzXKkXEpE"
     },
     {
