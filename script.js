@@ -872,7 +872,7 @@ const videos = [
     {
         titulo: "Conhecendo o projeto e o site",
         descricao: "Apresentação do Tech Sustentável na Palma da Mão, explicação do que você vai aprender e como navegar no site.",
-        arquivo: "Vídeo-aula 1.mp4"
+        arquivo: "aula1.mp4"
     },
     {
         titulo: "Aula 02 - Reaproveitamento de materiais",
