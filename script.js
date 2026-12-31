@@ -872,7 +872,7 @@ const videos = [
     {
         titulo: "Conhecendo o projeto e o site",
         descricao: "Apresentação do Tech Sustentável na Palma da Mão, explicação do que você vai aprender e como navegar no site.",
-        arquivo: "aula1.mp4"
+        youtubeId: "af-Bcl_6fLs"
     },
     {
         titulo: "Aula 02 - Reaproveitamento de materiais",
@@ -907,11 +907,9 @@ botoesAulas.forEach(botao => {
         tituloVideo.textContent = aula.titulo;
         descricaoVideo.textContent = aula.descricao;
         if (aula.arquivo) {
-            videoAula.src = aula.arquivo;
-            videoAula.load();
+            videoAula.src = `https://www.youtube-nocookie.com/embed/${aula.youtubeId}?rel=0`;
         } else {
             videoAula.removeAttribute("src");
-            videoAula.load();
         }
 
         tituloAulas.style.display = "none";
@@ -925,8 +923,7 @@ botoesAulas.forEach(botao => {
 
 voltarAulas.addEventListener("click", () => {
 
-    videoAula.pause();
-    videoAula.currentTime = 0;
+    videoAula.removeAttribute("src");
     playerAula.style.display = "none";
     tituloAulas.style.display = "block";
     gradeAulas.style.display = "grid";

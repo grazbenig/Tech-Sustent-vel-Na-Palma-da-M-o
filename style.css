@@ -838,6 +838,7 @@ footer {
     aspect-ratio: 16 / 9;
     background: #000000;
     border-radius: 12px;
+    border: 0;
 }
 
 /* DESCRIÇÃO DO VÍDEO */
