@@ -875,8 +875,9 @@ const videos = [
         youtubeId: "af-Bcl_6fLs"
     },
     {
-        titulo: "Aula 02 - Reaproveitamento de materiais",
-        descricao: "Descubra novas formas de reaproveitar materiais."
+        titulo: "WhatsApp Business básico",
+        descricao: "Aprenda a configurar o WhatsApp Business, criar catálogo, mensagem de ausência e organizar clientes de forma simples.",
+        youtubeId: "jt4thbJHs6I"
     },
     {
         titulo: "Aula 03 - Criando novas ideias",
